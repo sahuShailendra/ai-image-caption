@@ -16,6 +16,15 @@ async function generateContent( base64ImageFile ) {
   const response = await ai.models.generateContent({
     model: "gemini-2.5-flash",
     contents: contents,
+    config: {
+      systemInstruction: 
+      `You are an expert  in generating captions for images.
+      you genrate single caption for the image.
+      your caption should short and concise.
+      you use hastags and emojis in the caption.
+      generate caption in tapori language.
+      create aesthetic caption` 
+    }
   });
   return response.text;
 }
